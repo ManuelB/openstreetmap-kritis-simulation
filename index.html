@@ -1,12 +1,71 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:,">
-<title>Site risk</title>
-<script>location.replace('gisw/' + location.hash);</script>
-<noscript><meta http-equiv="refresh" content="0;url=gisw/"></noscript>
+<title>Standortrisiko | Site risk</title>
+<meta name="description" content="Risikoanalyse nach BSI-Standard 200-4 für einen Standort, als Comedy vorgestellt. A site risk analysis under BSI Standard 200-4, presented as comedy.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='8' height='16' fill='%23e3cf9f'/%3E%3Crect x='8' width='8' height='16' fill='%231b2531'/%3E%3C/svg%3E">
+<link rel="preload" href="schrift/fraunces600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Fraunces;font-weight:600;font-display:swap;src:url(schrift/fraunces600.woff2)format("woff2")}
+@font-face{font-family:"Barlow SC";font-weight:400;font-display:swap;src:url(gisw/src/b400.woff2)format("woff2")}
+@font-face{font-family:"Barlow SC";font-weight:600;font-display:swap;src:url(gisw/src/b600.woff2)format("woff2")}
+:root{--sand:#e3cf9f;--nacht:#141d27;--licht:#f4ead3}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 clamp(1.2rem,.95rem + .75vw,1.75rem)/1.45 "Barlow SC",system-ui,sans-serif;background:var(--nacht)}
+main{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto auto auto 1fr;min-height:100vh;min-height:100svh}
+section{display:grid;grid-row:1/-1;grid-template-rows:subgrid;position:relative;padding:clamp(28px,5vw,96px);overflow:hidden}
+section>*{position:relative;max-width:30em}
+.de{background:var(--sand);color:var(--nacht);--knopf:var(--nacht);--schrift:var(--licht)}
+.en{background:var(--nacht);color:var(--licht);--knopf:var(--sand);--schrift:var(--nacht)}
+/* right: a stage with one spotlight */
+.en::before{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,rgba(227,207,159,.3),rgba(227,207,159,.07) 75%,transparent);clip-path:polygon(64% 0,70% 0,104% 100%,-6% 100%)}
+h1{grid-row:2;font:600 clamp(2.9rem,6.3vw,7.6rem)/1 Fraunces,Georgia,serif;letter-spacing:-.025em;max-width:8.5em;text-wrap:balance}
+.text{grid-row:3;margin-top:clamp(22px,2.6vw,44px)}
+.text p+p{margin-top:.6em;font-weight:600;text-wrap:balance}
+.fest{white-space:nowrap}
+.los{grid-row:4;margin-top:clamp(28px,3.2vw,56px)}
+.los>a{display:inline-flex;align-items:center;min-height:3.2em;padding:.65em 1.35em;border-radius:6px;background:var(--knopf);color:var(--schrift);font-weight:600;font-size:1.1em;line-height:1.2;text-decoration:none;transition:transform .15s}
+.los>a:hover{transform:translateY(-3px)}
+a:focus-visible,small button:focus-visible{outline:4px solid var(--knopf);outline-offset:4px}
+small{display:block;margin-top:1.1em;font-size:max(1rem,.66em);line-height:1.45;max-width:32em}
+.kontakt a{color:inherit;white-space:nowrap;text-underline-offset:.15em}.kontakt button{display:block;margin-top:.5em;padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}.kontakt button[hidden]{display:none}
+@media(max-width:800px){
+  main{display:block}
+  section{display:flex;flex-direction:column;padding:44px 24px 48px}
+  h1{font-size:clamp(2.6rem,13.2vw,5.6rem)}
+  .los>a{width:100%;justify-content:center;text-align:center}
+}
+@media(prefers-reduced-motion:reduce){.los>a{transition:none}}
+</style>
 </head>
-<body><a href="gisw/">Site risk: German International School Washington D.C.</a></body>
+<body>
+<main>
+  <section class="de">
+    <h1>Was soll schon schiefgehen?</h1>
+    <div class="text">
+      <p>Eine Risikoanalyse nach BSI-Standard <span class="fest">200-4</span> (Notfallmanagement) für einen Standort: die German International School in Washington D.C.</p>
+      <p>Die Zahlen sind ernst. Vorgestellt werden die Risiken als Comedy.</p>
+    </div>
+    <div class="los"><a href="gisw/de/index.html#tour" data-zustimmung>Deutsch (Stromberg-Stil)</a>
+      <small>Gut drei Minuten, mit Ton. Privates Projekt, nicht von der Schule und ohne Verbindung zur Serie „Stromberg“.</small>
+      <small>Mit dem Klick auf „Deutsch“ stimmen Sie einer anonymen statistischen Auswertung mit Google Analytics zu. Dafür setzt Google Cookies und verarbeitet Nutzungsdaten, auch in den USA. Widerruf jederzeit unter „Kontakt“.</small>
+      <small class="kontakt">Kontakt: Manuel Blechschmidt, <a href="https://wa.me/491736322621" target="_blank" rel="noopener noreferrer">WhatsApp +49 173 6322621</a><button type="button" data-statistik hidden>Zustimmung zur Statistik widerrufen</button></small></div>
+  </section>
+  <section class="en" lang="en">
+    <h1>What could possibly go wrong?</h1>
+    <div class="text">
+      <p>A risk analysis under BSI Standard <span class="fest">200-4</span> (business continuity management) for one site: the German International School in Washington, D.C.</p>
+      <p>The numbers are serious. The risks are presented as comedy.</p>
+    </div>
+    <div class="los"><a href="gisw/index.html#tour" data-zustimmung>English (Trevor Noah style)</a>
+      <small>Just over three minutes, with sound. A private project, not by the school and not affiliated with Trevor Noah.</small>
+      <small>By clicking “English” you agree to anonymous statistical analysis with Google Analytics. Google sets cookies for this and processes usage data, also in the U.S. You can withdraw at any time under “Contact”.</small>
+      <small class="kontakt">Contact: Manuel Blechschmidt, <a href="https://wa.me/491736322621" target="_blank" rel="noopener noreferrer">WhatsApp +49 173 6322621</a><button type="button" data-statistik hidden>Withdraw statistics consent</button></small></div>
+  </section>
+</main>
+<script src="statistik.js" data-klick></script>
+</body>
 </html>

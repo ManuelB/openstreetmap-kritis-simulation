@@ -2,6 +2,7 @@
 const D = JSON.parse(document.getElementById('daten').textContent);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const KONTAKT = 'Contact: Manuel Blechschmidt, <a href="https://wa.me/491736322621" target="_blank" rel="noopener noreferrer">WhatsApp +49 173 6322621</a>';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = (x, d = 0) => Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const JAHR = 365.25 * 864e5, STD = 36e5, MI = 1609.344;

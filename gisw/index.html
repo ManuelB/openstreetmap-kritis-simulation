@@ -44,6 +44,13 @@ nav button{background:none;border-color:transparent}
 #treffer button{text-align:left;background:none;border:0;padding:6px 8px;white-space:normal}
 #treffer button:hover{background:var(--fl)}
 
+#kontakt{position:relative}
+#kontakt summary{cursor:pointer;padding:6px 11px;border-radius:var(--r);list-style:none}
+#kontakt summary::-webkit-details-marker{display:none}
+#kontakt summary:hover,#kontakt[open] summary{background:var(--fl2)}
+#kontakt>div{position:absolute;z-index:21;top:100%;left:0;margin-top:4px;padding:12px 14px;display:grid;gap:6px;justify-items:start;white-space:nowrap;background:var(--fl2);border:1px solid var(--linie);border-radius:var(--r)}
+@media(max-width:760px){#kontakt{position:static}header{position:relative}#kontakt>div{left:12px;right:12px;z-index:21}}
+
 main{flex:1;min-height:0;display:flex}
 main>section{flex:1;min-width:0;overflow:auto}
 main>section[hidden]{display:none}
@@ -63,6 +70,7 @@ main>section[hidden]{display:none}
 .standorte{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px;padding:0 14px 10px}
 .standorte button{display:flex;align-items:center;gap:7px;text-align:left;line-height:1.15;padding:6px 8px;min-width:0}
 .horizont{padding:8px 14px;border-block:1px solid var(--linie);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.horizont>span:first-child{flex-basis:100%}
 .horizont button{padding:2px 9px}
 .risiko{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--linie);border-radius:0;padding:9px 14px 8px}
 .risiko:hover{background:var(--fl2)}
@@ -117,7 +125,7 @@ tbody tr.klick:hover,tbody tr.an{background:var(--fl2)}
 .matrix .stufe i{width:9px;height:9px;border-radius:2px}
 .matrix .ein{display:flex;gap:6px;align-items:baseline;font-size:14px;line-height:1.25;margin-top:3px}
 .matrix .ein .punkt{width:8px;height:8px}
-.drei{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;margin-top:12px}
+.drei{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:22px;margin-top:12px}
 .befund{display:grid;gap:10px;margin-top:12px}
 .befund li{background:var(--fl);border-radius:var(--r);padding:11px 14px;list-style:none;display:grid;grid-template-columns:auto 1fr;gap:10px}
 .befund{padding:0}
@@ -151,33 +159,47 @@ tbody tr.klick:hover,tbody tr.an{background:var(--fl2)}
 /* guided tour */
 #b-tour{border-color:var(--licht)}
 #tour{position:absolute;z-index:7;left:0;right:0;bottom:44px;display:flex;justify-content:center;pointer-events:none;padding:0 10px}
-#tour-steuer{pointer-events:auto;width:min(760px,100%);background:rgba(27,37,49,.96);border:1px solid var(--linie);border-radius:var(--r);padding:10px 14px 12px}
+#tour-steuer{pointer-events:auto;width:min(900px,100%);background:rgba(27,37,49,.96);border:1px solid var(--linie);border-radius:var(--r);padding:10px 16px 16px}
 #tour-balken{display:flex;gap:3px;margin-bottom:6px}
 #tour-balken button{flex:1;min-width:0;height:16px;padding:6px 0;border:0;background:linear-gradient(var(--linie),var(--linie)) center/100% 4px no-repeat}
 #tour-balken button.war{background-image:linear-gradient(var(--text2),var(--text2))}
 #tour-balken button.ist{background-image:linear-gradient(var(--licht),var(--licht))}
 #tour-kopf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 14px;margin-bottom:6px}
-#tour-text{font-size:18px;min-height:2.9em;margin:2px 0 0}
+#tour-text{font-size:23px;line-height:1.38;min-height:2.76em;margin:2px 0 0}#tour-titel{font-size:20px}
 body.tour #links{display:none}body.tour #v-map{grid-template-columns:minmax(0,1fr) auto}body.tour #karte{grid-column:1}
 #tour-hinweis:not(:empty){margin-left:8px;color:var(--warn)}
-#tour-folie{position:absolute;inset:0;z-index:6;background:rgba(19,27,36,.95);overflow:auto;padding:20px 20px 210px;display:flex;justify-content:center;align-items:flex-start}
-#tour-folie>div{width:min(760px,100%);margin:auto 0;display:grid;gap:14px}
-#tour-folie h2{font-size:28px}
+#tour-folie{position:absolute;inset:0;z-index:6;background:var(--grund);overflow:auto;padding:20px 20px calc(var(--tour-h,0px) + 64px);scroll-padding:12px 0 calc(var(--tour-h,0px) + 64px);display:flex;justify-content:center;align-items:flex-start}
+#tour-folie>div{width:min(900px,100%);font-size:19px;margin:auto 0;display:grid;gap:14px}
+#tour-folie h2{font-size:34px;line-height:1.15}
 .haupt{background:var(--text);color:var(--grund);border-color:var(--text)}
 #tour-wahl{display:grid;gap:8px;justify-items:start}
 .tour-zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:20px}
-.tour-zahlen b{display:block;font-size:30px;line-height:1.15;white-space:nowrap}
+.tour-zahlen b{display:block;font-size:36px;line-height:1.15;white-space:nowrap}
 .tour-liste{margin:0;display:grid;gap:4px}
 .tour-liste>div{display:grid;grid-template-columns:130px minmax(0,1fr);gap:12px;padding:7px 10px;border-radius:var(--r)}
 .tour-liste dt{font-weight:600}
 .tour-zahlen>div{padding:6px 8px;border-radius:var(--r)}.tour-zahlen>div.an,.tour-liste>div.an{background:var(--fl2);box-shadow:inset 3px 0 var(--licht)}
 .tour-balken{border-collapse:collapse;width:100%}.tour-balken th{text-align:left;font-weight:400;padding:5px 8px 5px 0}.tour-balken td{padding:5px 8px}.tour-balken .r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+/* tour dialogs: one gold main button, always in the same place at the bottom */
+#tour-steuer .gross,#tour-folie .gross{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:56px;padding:8px 20px;font-size:20px;font-weight:600;border-width:2px}
+#tour-steuer .haupt,#tour-folie .haupt{background:var(--licht);color:#141d27;border-color:var(--licht)}
+#tour-steuer .haupt:hover,#tour-folie .haupt:hover{background:#f4e3b8;border-color:#f4e3b8}
+#tour-knoepfe{display:flex;gap:10px;margin-top:12px}
+#tour-zurueck,#tour-pause{flex:1 1 0}#tour-weiter{flex:2 1 0}
+#tour-weiter::after,#tour-los::before,#tour-pause::before{content:"";flex:none;width:.75em;height:.9em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}
+#tour-pause:not(.haupt)::before{clip-path:polygon(0 0,35% 0,35% 100%,65% 100%,65% 0,100% 0,100% 100%,0 100%)}
+#tour-folie #tour-los{width:100%;min-height:72px;font-size:26px}
+#tour-folie .einleitung{font-size:20px;line-height:1.45}
+#tour-folie .neben{font-size:18px;min-height:46px;padding:6px 16px}
+#tour-wahl{font-size:18px}#tour-wahl select,#tour-wahl button{min-height:46px;font-size:18px}
+#tour-ende,#tour-kopf select{min-height:40px;font-size:16px}
+#tour-kapitel{font-size:16px}
 body.tour #kartenleiste,body.tour #meldung{display:none}
-@media(max-width:760px){#tour{position:fixed;bottom:0;padding:0}#tour-steuer{border-radius:0;border-width:1px 0 0}#tour-text{font-size:17px}#tour-folie{position:fixed;padding-top:20px}#tour-folie h2{font-size:23px}.tour-liste>div{grid-template-columns:1fr;gap:2px}.tour-balken th{font-size:14px}body.tour #v-karte{padding-bottom:230px}}
+@media(max-width:760px){#tour{position:fixed;bottom:0;padding:0}#tour-steuer{border-radius:0;border-width:1px 0 0}#tour-text{font-size:20px}#tour-steuer{padding:8px 12px 14px}#tour-knoepfe{gap:8px}#tour-steuer .gross{padding:8px 10px;font-size:18px}#tour-steuer #tour-weiter{font-size:21px}#tour-folie .reihe .neben{flex:1 1 100%}body.tour header{display:none}#tour-steuer{background:var(--fl)}.tour-zahlen{gap:6px}.tour-zahlen b{font-size:30px}body.tour #tour-folie h2{margin:0}#tour-folie>div>.leise:first-child{display:none}#tour-folie{position:fixed;padding-top:20px;padding-bottom:calc(var(--tour-h,0px) + 12px);scroll-padding-bottom:calc(var(--tour-h,0px) + 12px)}#tour-folie h2{font-size:28px}.tour-liste>div{grid-template-columns:1fr;gap:2px}.tour-balken th{font-size:16px}body.tour #v-map{padding-bottom:var(--tour-h,230px)}}
 
 @media(min-width:761px) and (max-width:1180px){body.tour #detail{max-width:none}}
 @media(max-width:760px){body.tour #v-map{grid-template-columns:minmax(0,1fr)}}
-#tour-beleg{margin-top:6px}
+#tour-beleg{margin-top:6px}.spaeter{visibility:hidden}
 #tour-kopf select{padding:3px 6px}
 #tour-wahl select{max-width:min(420px,80vw)}
 </style>
@@ -191,6 +213,7 @@ body.tour #kartenleiste,body.tour #meldung{display:none}
     <button role="tab" data-v="sources">Method and sources</button>
   </nav>
   <button id="b-tour">3-minute tour</button>
+  <details id="kontakt"><summary>Contact</summary><div><b>Manuel Blechschmidt</b><a href="https://wa.me/491736322621" target="_blank" rel="noopener noreferrer">WhatsApp +49 173 6322621</a><button type="button" data-statistik hidden>Withdraw statistics consent</button></div></details>
   <form id="suche" role="search">
     <input id="q" type="search" placeholder="Search place or address" aria-label="Search a place or address worldwide" autocomplete="off">
     <button>Search</button>
@@ -212,10 +235,11 @@ body.tour #kartenleiste,body.tour #meldung{display:none}
       <div id="tour" hidden role="region" aria-label="Guided tour"><div id="tour-steuer" hidden>
         <div id="tour-balken"></div>
         <div id="tour-kopf"><p class="klein leise"><span id="tour-kapitel"></span> <span id="tour-hinweis"></span></p>
-        <div class="reihe"><label class="klein leise">Speed <span id="tour-tempo"></span></label><button id="tour-zurueck">Back</button><button id="tour-pause">Pause</button><button id="tour-weiter">Next</button><button id="tour-ende">Leave tour</button></div></div>
+        <div class="reihe"><label class="klein leise">Speed <span id="tour-tempo"></span></label><button id="tour-ende">Leave tour</button></div></div>
         <h3 id="tour-titel"></h3>
         <p id="tour-text" aria-live="off"></p>
         <p id="tour-beleg" class="klein leise" hidden></p>
+        <div id="tour-knoepfe"><button id="tour-zurueck" class="gross">Back</button><button id="tour-pause" class="gross">Pause</button><button id="tour-weiter" class="gross haupt">Next</button></div>
       </div></div>
     </div>
     <aside id="detail" hidden aria-label="Incident"></aside>
@@ -838,23 +862,24 @@ body.tour #kartenleiste,body.tour #meldung{display:none}
 ]
 }</script>
 <script type="application/json" id="tour-daten">[
-{"id":"verdict","kapitel":"Verdict","titel":"The danger is the schedule","folie":"zahlen","punkte":[["9 school days","disrupted in 2025–26: five closed, two online, one without grades 1 to 4, one cut short"],["{tornado.3}","chance of a tornado within a mile in the next 3 years"],["{flood.3}","chance of a flash flood on nearby roads in the next 3 years"]],"markiere":[-1,0,1,2,2],"saetze":["Good morning, Potomac! Here is your risk verdict, and it is very German: the danger is not the apocalypse. The danger is the schedule.","Last school year, snow, ice, a storm alert and one broken pipe disrupted at least nine school days.","You worry about tornadoes? {tornado.3} in three years.","Flash floods on the roads nearby? {flood.3}.","America has twisters, and you are being bullied by a creek."]},
-{"id":"ensure","kapitel":"Verdict","titel":"Three things to make sure of","folie":"liste","punkte":[["Power","Know how long the building runs without it, and test it."],["Pickup","Have a plan for the day Bradley Boulevard is under water."],["Water","Know where the main valve is and who can close it at night."]],"markiere":[0,1,2,2],"saetze":["So make sure of three things. Power: how long can you run without it?","Pickup: what if Bradley Boulevard becomes Bradley River?","And water: who can close the main valve at night?","It's a German school. Somebody has that key, and that key has a label."]},
-{"id":"omicron","kapitel":"What happened","titel":"January 2022: Omicron","ev":"N2022-01-07","beleg":"Documented by the school: letter of January 7, 2022.","saetze":["January 2022, Omicron. School stays open, but bring a negative test by Sunday, 6 p.m.","No swimming. No wind instruments. No singing. They basically canceled The Sound of Music."]},
-{"id":"late","kapitel":"What happened","titel":"January 2025: Two late starts","ev":"N2025-01-21","beleg":"Documented by the school: website notices of January 21 and 22, 2025.","saetze":["January 2025. Two late starts in a row. And when does school begin? Not at ten. At 9:55.","Only Germans can be late that precisely."]},
-{"id":"water","kapitel":"What happened","titel":"December 2025: The broken pipe","ev":"N2025-12-05","beleg":"Documented by the school: website notices of December 5, 2025.","saetze":["December 2025. A water main breaks in the neighborhood, and the water does what every parent dreams of: it gets into the elementary school without an application.","Grades one to four stay home. Everybody else? Regular schedule. Of course."]},
-{"id":"ice","kapitel":"What happened","titel":"January 2026: The big ice","ev":"N2026-01-26","beleg":"Documented by the school: website notices of January 25 to February 3, 2026.","saetze":["Then, January 2026. Snow, ice, brutal cold. Monday to Friday: closed.","But the school has a rule. After five missed days, classes go online. Day six? Online. That is not a snow policy, that is a train timetable.","Next day, the county says: let's open two hours late. And the school writes: we will “slightly deviate.” First period, 8:10.","Slightly deviate! That is how Germans announce a revolution."]},
-{"id":"online","kapitel":"What happened","titel":"February 2026: The end of the snow day","ev":"N2026-02-23","beleg":"Documented by the school: website notice of February 23, 2026.","saetze":["Three weeks later: closed again, straight to online. Kids, you have witnessed the death of the snow day."]},
-{"id":"storm","kapitel":"What happened","titel":"March 2026: The storm that didn't show up","ev":"N2026-03-16","beleg":"Documented by the school: two website notices of March 16, 2026. Storm strength: news reports.","saetze":["March 2026, severe storm alert. School ends at 1:45. No, wait: 12:55.","Then the storm turns out weaker than forecast. Good! A boring emergency is the best kind. That's called a drill."]},
-{"id":"odds","kapitel":"What may come","titel":"The next three years in numbers","folie":"balken","risiken":["flood","water","closure","power-long","lockdown","tornado"],"saetze":["Now, the next three years. Estimates, not prophecies.","A power cut of four hours or more: {power-long.3}. Snow that closes school for three days: {closure.3}.","One thing I won't joke about: a lockdown, {lockdown.3}. Practice it calmly, and tell parents where to meet their kids."]},
-{"id":"known","kapitel":"What may come","titel":"What is already in sight","folie":"liste","punkte":[["This winter","Strong El Niño: less snow than normal, but more potential for one big storm"],["Water","Three requests to save water in 2026, each to 1.9 million customers"],["June 2027","Last school day June 22, golf championship at Congressional June 24 to 27"]],"markiere":[0,1,1,2],"q":[["FOX 5, winter outlook","https://www.fox5dc.com/weather/dc-winter-outlook-2026-2027-snow-forecast"],["WSSC Water, January 2026","https://www.wsscwater.com/news/2026/january/urgent-essential-water-use-only-request-issued-all-wssc-water-customers-due"],["State of Maryland, September 2026","https://news.maryland.gov/mde/2026/09/30/all-water-restrictions-lifted-for-wssc-water-customers/"],["Newsweek, November 2026","https://www.newsweek.com/nearly-2-million-told-to-limit-water-use-on-thanksgiving-12772061"],["School calendar 2026/27","https://giswashington.org/files/giswashington/dateien/2025_26/verwaltung/25_09_29_Ferienplan_26_27.pdf"],["Women’s PGA 2027","https://www.kpmgwomenspgachampionship.com/2027"]],"saetze":["This winter, forecasters expect less snow, but a higher chance of one giant storm. So pack sunscreen and a shovel.","This year, the water utility asked everyone to save water. Three times.","At that point it's not an emergency. It's a subscription.","June 2027, big golf tournament on River Road. School ends two days before. Finally, a disaster that read the calendar."]},
-{"id":"close","kapitel":"What may come","titel":"The day to prepare for","folie":"liste","punkte":[["The scenario","A June afternoon: thunderstorm, flooded road, no power, busy phones, all at pickup time"],["This week","Find the valve. Print the phone list. Test the power plan."]],"markiere":[0,0,1,1],"saetze":["So picture a June afternoon. Thunder. The road floods, the power fails, the phones die. At pickup time.","Each of these has happened around here. Just not all at once, as far as we know.","So this week: find the valve, print the phone list, test the power plan.","And if everyone around you panics? Slightly deviate. Thank you, Potomac. First period is at 8:10!"]}
+{"id":"verdict","kapitel":"Verdict","titel":"The danger is the schedule","folie":"zahlen","punkte":[["9 school days","disrupted in 2025–26: five closed, two online, one without grades 1 to 4, one cut short"],["{tornado.3}","probability of at least one tornado within a mile in the next 3 years"],["{flood.3}","probability of at least one flash flood on nearby roads in the next 3 years"]],"markiere":[-1,0,1,2],"saetze":["Good morning, Potomac! The biggest threat to a German school in America is not the apocalypse. | It's the schedule.","Last school year, at least nine school days were disrupted. For Americans, that's weather. For Germans, | that's a formal complaint.","Tornadoes? Probability in the next three years: {tornado.3}. | Relax, Dorothy.","Flash floods on the roads nearby, same three years? {flood.3}. America has twisters, and you are being bullied by | a creek."]},
+{"id":"ensure","kapitel":"Verdict","titel":"Three things to make sure of","folie":"liste","punkte":[["Power","Know how long the building runs without it, and test it."],["Pickup","Have a plan for the day Bradley Boulevard is under water."],["Water","Know where the main valve is and who can close it at night."]],"markiere":[0,1,2],"saetze":["Make sure of three things. Power: test how long you can run without it. Before the blackout. During the blackout, that's just | sitting in the dark.","Pickup: what if Bradley Boulevard becomes | Bradley River?","Water: who can close the main valve at night? It's a German school. Somebody has that key, and that key has a label. | Laminated."]},
+{"id":"omicron","kapitel":"What happened","titel":"January 2022: Omicron","ev":"N2022-01-07","beleg":"Documented by the school: letter of January 7, 2022.","saetze":["January 2022, Omicron. To get in, you need a test. Finally, a school test where everybody wants | a negative.","No singing. No wind instruments. They basically canceled | The Sound of Music."]},
+{"id":"late","kapitel":"What happened","titel":"January 2025: Two late starts","ev":"N2025-01-21","beleg":"Documented by the school: website notices of January 21 and 22, 2025.","saetze":["January 2025. Two late starts in a row. American late is ten-ish. German late is | 9:55."]},
+{"id":"water","kapitel":"What happened","titel":"December 2025: The broken pipe","ev":"N2025-12-05","beleg":"Documented by the school: website notices of December 5, 2025.","saetze":["December 2025. A water main breaks in the neighborhood, and the water does what every parent dreams of. It gets into the elementary school | without an application.","Grades one to four stay home. Everybody else? | “Regular schedule!”"]},
+{"id":"ice","kapitel":"What happened","titel":"January 2026: The big ice","ev":"N2026-01-26","beleg":"Documented by the school: website notices of January 25 to February 3, 2026.","saetze":["January 2026, the big ice. The rule says: after five missed days, go online. Day six? Online. Only Germans put snow | on a timetable.","Then the county says: “Let's open two hours late!” And the school? | “Slightly deviate.” First period: 8:10.","Slightly deviate! That is how Germans announce | a revolution."]},
+{"id":"online","kapitel":"What happened","titel":"February 2026: The end of the snow day","ev":"N2026-02-23","beleg":"Documented by the school: website notice of February 23, 2026.","saetze":["Three weeks later: closed again, straight to online. The funeral of the snow day. And the kids had to attend | on camera."]},
+{"id":"storm","kapitel":"What happened","titel":"March 2026: The storm that didn't show up","ev":"N2026-03-16","beleg":"Documented by the school: two website notices of March 16, 2026. Storm strength: news reports.","saetze":["March 2026, storm alert. School ends at 12:55. Everybody waits for the storm. And the storm? | Slightly deviates.","Good! A boring emergency is the best kind. It's called | a drill."]},
+{"id":"odds","kapitel":"What may come","titel":"The next three years in numbers","folie":"balken","risiken":["flood","water","closure","power-long","lockdown","tornado"],"saetze":["How likely is all this in the next three years? Estimates, not prophecies. The difference? | Footnotes.","A power cut of four hours or more: {power-long.3}. Three days closed for snow: {closure.3}. So flip a coin. | Wear gloves.","One thing I won't joke about: a lockdown, {lockdown.3}. Practice it calmly, and tell parents where to meet their kids."]},
+{"id":"known","kapitel":"What may come","titel":"What is already in sight","folie":"liste","punkte":[["This winter","Strong El Niño: less snow than normal, but more potential for one big storm"],["Water","Three requests to save water in 2026, each to 1.9 million customers"],["June 2027","Last school day June 22, golf championship at Congressional June 24 to 27"]],"markiere":[0,1,2],"q":[["FOX 5, winter outlook","https://www.fox5dc.com/weather/dc-winter-outlook-2026-2027-snow-forecast"],["WSSC Water, January 2026","https://www.wsscwater.com/news/2026/january/urgent-essential-water-use-only-request-issued-all-wssc-water-customers-due"],["State of Maryland, September 2026","https://news.maryland.gov/mde/2026/09/30/all-water-restrictions-lifted-for-wssc-water-customers/"],["Newsweek, November 2026","https://www.newsweek.com/nearly-2-million-told-to-limit-water-use-on-thanksgiving-12772061"],["School calendar 2026/27","https://giswashington.org/files/giswashington/dateien/2025_26/verwaltung/25_09_29_Ferienplan_26_27.pdf"],["Women’s PGA 2027","https://www.kpmgwomenspgachampionship.com/2027"]],"saetze":["This winter: less snow, but a higher chance of one giant storm. So pack sunscreen | and a shovel.","This year, the water utility asked everyone to save water. Three times. That's not an emergency. | That's a subscription.","June 2027, big golf tournament nearby. School ends two days before. Finally, a traffic jam | that read the calendar."]},
+{"id":"close","kapitel":"What may come","titel":"The day to prepare for","folie":"liste","punkte":[["The scenario","A June afternoon: thunderstorm, flooded road, no power, busy phones, all at pickup time. Each has happened here, just not all at once as far as we know"],["This week","Find the valve. Print the phone list. Test the power plan."]],"markiere":[0,1,1,1],"saetze":["Picture a June afternoon. Thunder. The road floods, the power fails, the phones die. And what time is it? | Pickup time.","So this week: find the valve, print the phone list, test the power plan.","And if everyone around you panics? Take out that key with the laminated label, and | slightly deviate.","Thank you, Potomac! First period is | at 8:10."]}
 ]</script>
 <script>
 'use strict';
 const D = JSON.parse(document.getElementById('daten').textContent);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const KONTAKT = 'Contact: Manuel Blechschmidt, <a href="https://wa.me/491736322621" target="_blank" rel="noopener noreferrer">WhatsApp +49 173 6322621</a>';
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const nf = (x, d = 0) => Number(x).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 const JAHR = 365.25 * 864e5, STD = 36e5, MI = 1609.344;
@@ -1261,11 +1286,11 @@ function zeichneLinks() {
   const s = SITES[S.site], ok = imGebiet(s);
   const l = D.risiken.map((r) => { const e = schaetze(r, s); return { r, e, st: stufe(r, e.lam) }; }).sort((a, b) => RANG.indexOf(b.st) - RANG.indexOf(a.st) || b.e.p - a.e.p);
   $('#links').innerHTML = `<div class="standorte" role="group" aria-label="Place">${orte().map((o) => `<button class="${o.id}" data-s="${o.id}" aria-pressed="${o.id === S.site}"><i class="punkt"></i>${esc(o.id === 'S' ? 'German International School' : o.kurz)}</button>`).join('')}</div>
-   <div class="horizont" role="group" aria-label="Time span"><span class="klein leise">Chance within</span>${[1, 3, 5, 10].map((h) => `<button data-h="${h}" aria-pressed="${h === S.H}">${h}</button>`).join('')}<span class="klein leise">years</span></div>
+   <div class="horizont" role="group" aria-label="Time span"><span class="klein leise">Probability of happening at least once within</span>${[1, 3, 5, 10].map((h) => `<button data-h="${h}" aria-pressed="${h === S.H}">${h}</button>`).join('')}<span class="klein leise">years</span></div>
    ${ok ? l.map(({ r, e, st }) => `<button class="risiko" data-r="${r.id}" aria-pressed="${r.id === S.risk}">
      <span class="kopf"><span>${esc(r.name)}</span><span class="p">${proz(e.p)}</span></span>
      ${whisker(e, schnitt(r, e), s.id)}
-     <span class="klein leise"><i class="punkt" style="--s:${STUFE[st]}"></i> Risk level ${st}. ${grundlage(r, e)}</span></button>`).join('') + `<p class="klein leise" style="padding:12px 14px">Sorted by risk level, which combines frequency and severity (BSI 200-3). Dot: estimate. Line: range that contains the true value with 90% probability. Gray tick: average place in the county. Scale 0 to 100%.</p>`
+     <span class="klein leise"><i class="punkt" style="--s:${STUFE[st]}"></i> Risk level ${st}. ${grundlage(r, e)}</span></button>`).join('') + `<p class="klein leise" style="padding:12px 14px">The percentage is the probability that the event happens at least once within the chosen time span, counted from today. Sorted by risk level, which combines frequency and severity (BSI 200-3). Dot: estimate. Line: range that contains the true value with 90% probability. Gray tick: average place in the county. Scale 0 to 100%.</p>`
    : `<p style="padding:14px">This place is outside Montgomery County, Maryland. The catalog has no incidents for it, so there are no probabilities here. The city model, the search for services and moving a past incident here still work.</p>`}`;
 }
 $('#links').addEventListener('click', (ev) => {
@@ -1293,7 +1318,7 @@ function zeichneDetail() {
     const li = r.art === 'messreihe' ? m.ereignisse.slice().reverse().map((q) => `<li>${datum(q[0])}${q[1] != null ? `: ${nf(q[1], m.einheit === 'AQI' ? 0 : 1)} ${m.einheit}` : ''}</li>`).join('') : x.liste.slice().sort((p, q) => q.a - p.a).map((q) => `<li><a href="#" data-e="${esc(q.id)}">${esc(q.titel)}</a>, ${datum(q.start.slice(0, 10))}${r.art === 'anteilig' ? `, ${proz(anteil(q))} of customers` : ''}</li>`).join('');
     const kopf = r.art === 'messreihe' ? 'Recorded episodes' : r.art === 'anteilig' ? 'Outages included' : `Incidents that reached ${s.id === 'S' ? 'the school area' : 'this place'}`;
     el.innerHTML = `${zu}<h2>${esc(r.name)}</h2><p class="klein leise">BSI threat ${esc(r.g)}</p><p style="margin-top:10px">${esc(r.text)}</p>
-     ${ok ? `<div class="kasten"><div class="gross">${proz(x.p)}</div><p>within ${jahreText(S.H)}, ${rhythmus(x.lam)}. 90% range: ${bereich(x)}.</p>${a != null ? `<p class="klein leise" style="margin-top:4px">Average place in the county: ${proz(a)}.</p>` : ''}</div>` : ''}
+     ${ok ? `<div class="kasten"><div class="gross">${proz(x.p)}</div><p><b>Probability of at least one event within ${jahreText(S.H)}</b>, counted from today. Long-term average: ${rhythmus(x.lam)}. 90% range of the estimate: ${bereich(x)}.</p>${a != null ? `<p class="klein leise" style="margin-top:4px">Same probability for an average place in the county: ${proz(a)}.</p>` : ''}</div>` : ''}
      <h3 style="margin-top:14px">What it means for the school day</h3><p>${esc(r.folgen)}</p>
      <p class="klein leise" style="margin-top:6px">Parts of a U.S. school emergency plan that cover this: ${r.eop.map((q) => esc(q.toLowerCase())).join(', ')}.</p>
      ${li ? `<h3 style="margin-top:14px">${kopf}</h3><ul class="klein" style="padding-left:18px;max-height:220px;overflow:auto">${li}</ul>` : r.art === 'katalog' ? '<p class="klein leise" style="margin-top:10px">No recorded incident reached this place. The estimate comes from how often such incidents happen in the county and how large the affected areas were.</p>' : ''}
@@ -1358,12 +1383,12 @@ function zeichneRisiken() {
   const mx = [3, 2, 1, 0].map((z) => `<div class="ach">${SCHAD[z]}</div>` + [0, 1, 2, 3].map((sp) => { const st = MATRIX[z][sp]; return `<div><div class="stufe"><i style="background:${STUFE[st]}"></i>${st}</div>${rs.filter(({ r, e }) => schad(r) === z && klasse(e.lam) === sp).map(({ r }) => `<div class="ein"><i class="punkt S"></i><span>${esc(r.name)}</span></div>`).join('')}</div>`; }).join('')).join('');
   const sortiert = rs.slice().sort((a, b) => RANG.indexOf(stufe(b.r, b.e.lam)) - RANG.indexOf(stufe(a.r, a.e.lam)) || b.e.p - a.e.p);
   $('#v-risks').innerHTML = `<div class="seite">
-   <div><h2>How likely is each hazard at the school?</h2><p class="einleitung">The estimates rest on documented incidents and measurements. They describe the chance that an event reaches the school area. Whether teaching stops then depends on preparation, time of day and season.</p></div>
-   <form class="stell" id="stell"><label>Time span<select name="H">${[1, 3, 5, 10].map((h) => `<option value="${h}" ${h === S.H ? 'selected' : ''}>${h === 1 ? '1 year' : h + ' years'}</option>`).join('')}</select></label>
+   <div><h2>How likely is each hazard at the school?</h2><p class="einleitung">The estimates rest on documented incidents and measurements. Each percentage is the probability that the event reaches the school area at least once within the chosen time span, counted from today. Example: 50% within 5 years means that it is as likely to happen as not during those 5 years. It does not mean 50% every year. Whether teaching stops then depends on preparation, time of day and season.</p></div>
+   <form class="stell" id="stell"><label>Probability within<select name="H">${[1, 3, 5, 10].map((h) => `<option value="${h}" ${h === S.H ? 'selected' : ''}>${h === 1 ? '1 year' : h + ' years'}</option>`).join('')}</select></label>
      <label>Backup power, hours<input type="number" name="auto" min="0" max="720" value="${S.auto || 0}"></label>
      <label>Weight of county data, years<input type="number" name="T0" min="1" max="50" value="${S.T0}"></label></form>
    <section><h3>All hazards</h3><p class="klein leise">Dot: estimate. Line: 90% range. Gray tick: average place in the county. A dash means that the value applies to the whole county or is a published average. With backup power entered, only long outages that lasted longer count.</p><div class="tab"><table>
-    <thead><tr><th>Hazard</th><th style="min-width:190px">0 to 100%</th><th class="r">Within ${jahreText(S.H)}</th><th class="r">County average</th><th>Frequency</th><th>Severity</th><th>Risk level</th><th>School emergency plan</th></tr></thead><tbody>
+    <thead><tr><th>Hazard</th><th style="min-width:190px">0 to 100%</th><th class="r">Probability within ${jahreText(S.H)}</th><th class="r">Same, county average</th><th>Frequency</th><th>Severity</th><th>Risk level</th><th>School emergency plan</th></tr></thead><tbody>
     ${sortiert.map(({ r, e }) => { const a = schnitt(r, e); return `<tr><td><a href="#" data-r="${r.id}">${esc(r.name)}</a><br><span class="klein leise">${esc(grundlage(r, e))}</span></td><td>${whisker(e, a, 'S', 200)}</td>
       <td class="r"><b>${proz(e.p)}</b><br><span class="klein leise" style="white-space:nowrap">${bereich(e)}</span></td><td class="r">${a == null ? '<span class="leise">–</span>' : proz(a)}</td><td>${HAEUF[klasse(e.lam)]}</td>
       <td><select data-sev="${r.id}" aria-label="Severity of ${esc(r.name)}">${SCHAD.map((x, i) => `<option value="${i}" ${i === schad(r) ? 'selected' : ''}>${x}</option>`).join('')}</select></td>
@@ -1391,10 +1416,12 @@ $('#v-risks').addEventListener('click', (e) => { const a = e.target.closest('a[d
 
 // ---------- guided tour with speech ----------
 // The script is in tour.json, one step per line. {flood.3} is replaced by the current estimate (hazard, years).
+// A | in a sentence is a beat: the voice stops, then the punchline appears and is spoken a little slower. Afterwards there is room to laugh.
+// A part that starts with a quotation mark is another character and gets a higher voice.
 // Speech comes live from the browser (Web Speech API). There are no audio files.
 const TOUR = JSON.parse($('#tour-daten').textContent);
 const T = { an: false, i: 0, s: 0, pause: false, marke: 0, schritte: [], uhr: 0, rede: null };
-const TEMPI = [[.75, 'Relaxed'], [.9, 'Easy'], [1, 'Normal'], [1.15, 'Brisk'], [1.3, 'Fast'], [1.5, 'Very fast']];
+const TEMPI = [[1, 'Normal'], [1.5, 'Fast'], [2, 'Very fast']];
 const merke = { get: (k) => { try { return localStorage.getItem('gisw-tour-' + k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem('gisw-tour-' + k, v); } catch { /* works without storage */ } } };
 const tempo = () => { const t = +merke.get('tempo'); return TEMPI.some(([x]) => x === t) ? t : 1; };
 // Always the published model for the school, whatever is set on the Risks page
@@ -1402,36 +1429,55 @@ function wert(id, jahre) { const r = D.risiken.find((x) => x.id === id), alt = [
 const fuelle = (t) => t.replace(/\{([\w-]+)\.(\d+)\}/g, (_, r, j) => proz(wert(r, j).p));
 const bildeSchritte = () => TOUR.map((x) => ({ ...x, saetze: x.saetze.map(fuelle), punkte: x.punkte?.map((p) => p.map(fuelle)) }));
 
-const stimmen = () => (window.speechSynthesis?.getVoices() || []).filter((v) => /^en\b/i.test(v.lang.replace('_', '-'))).sort((a, b) => b.localService - a.localService || /US$/i.test(b.lang) - /US$/i.test(a.lang) || a.name.localeCompare(b.name));
+// Without a voice list the device decides on its own (common on Android)
+const STANDARD = { standard: true, name: 'Device voice', lang: 'en-US', voiceURI: 'standard', localService: true };
+const stimmen = () => window.speechSynthesis && !speechSynthesis.getVoices().length ? [STANDARD] : (window.speechSynthesis?.getVoices() || []).filter((v) => /^en\b/i.test(v.lang.replace('_', '-'))).sort((a, b) => b.localService - a.localService || /US$/i.test(b.lang) - /US$/i.test(a.lang) || a.name.localeCompare(b.name));
 function stimme() { const l = stimmen(), w = merke.get('stimme'); if (w === 'off') return null; return l.find((v) => v.voiceURI === w) || l[0] || null; }
 const AUSSPRACHE = [[/\bMCPS\b/g, 'M C P S'], [/\bGISW\b/g, 'G I S W'], [/\bAbitur\b/g, 'Ahbeetoor'], [/(\d) ?%/g, '$1 percent'], [/°F/g, ' degrees'], [/(\d):00\b/g, '$1'], [/ – /g, ', '], [/—/g, ', ']];
 const gesprochen = (t) => AUSSPRACHE.reduce((x, [a, b]) => x.replace(a, b), t);
-const lesezeit = (t) => Math.max(1600, t.length * 64) / tempo();
-const dauerText = () => { const s = T.schritte.reduce((a, x) => a + x.saetze.reduce((u, t) => u + lesezeit(t) + 250, 0), 0) / 1e3; return `${Math.floor(s / 60)}:${String(Math.round(s % 60 / 5) * 5 % 60).padStart(2, '0')}`; };
+const lesezeit = (t) => Math.max(900, t.length * 64) / tempo();
+const BEAT = 350, ATEM = 250, LACHEN = 600; // pauses in milliseconds at normal speed: before a punchline, after a plain sentence, after a punchline
+const teile = (t) => t.split('|').map((x) => x.trim());
+const satzzeit = (t) => { const p = teile(t); return p.reduce((u, x) => u + lesezeit(x), 0) + ((p.length - 1) * BEAT + (p.length > 1 ? LACHEN : ATEM)) / tempo(); };
+const dauerText = () => { const s = T.schritte.reduce((a, x) => a + x.saetze.reduce((u, t) => u + satzzeit(t), 0), 0) / 1e3; return `${Math.floor(s / 60)}:${String(Math.round(s % 60 / 5) * 5 % 60).padStart(2, '0')}`; };
 
-function sprich(satz, fertig) {
-  const marke = ++T.marke, v = stimme(); let erledigt = false;
+// Speaks one sentence part by part. zeige(n) is called when the first n parts may be visible.
+function vortrag(text, zeige, fertig, k = 0) {
+  const p = teile(text); zeige(k + 1);
+  sprich(p[k], k > 0, () => { const ende = k === p.length - 1; T.uhr = setTimeout(() => ende ? fertig() : vortrag(text, zeige, fertig, k + 1), (ende ? p.length > 1 ? LACHEN : ATEM : BEAT) / tempo()); });
+}
+// Phones are picky: speak() right after cancel() can be lost, the voice list can be empty, and a listed voice may not be installed.
+// So cancel() runs only if something is speaking, with a short gap after it. If nothing starts, the device voice gets a second try, then the tour goes on as text.
+const NICHTS = 5000; // milliseconds without a start
+const tonHinweis = (t) => { $('#tour-hinweis').textContent = t; if ($('#tour-ton')) $('#tour-ton').textContent = t; };
+function sprich(satz, pointe, fertig, versuch = 1) {
+  const marke = ++T.marke, v = T.stumm ? null : stimme(), syn = window.speechSynthesis; let erledigt = false, lief = false, aus = false;
   const weiter = () => { if (erledigt || marke !== T.marke) return; erledigt = true; clearTimeout(T.uhr); fertig(); };
-  clearTimeout(T.uhr); window.speechSynthesis?.cancel();
-  $('#tour-hinweis').textContent = v ? '' : merke.get('stimme') === 'off' ? 'Sound off' : 'No English voice in this browser';
+  const alsText = (t) => { T.stumm = true; tonHinweis(t); T.uhr = setTimeout(weiter, lesezeit(satz)); };
+  clearTimeout(T.uhr); const belegt = syn && (syn.speaking || syn.pending); if (belegt) syn.cancel();
+  if (!T.stumm) tonHinweis(v ? '' : merke.get('stimme') === 'off' ? 'Sound off' : 'No English voice in this browser');
   if (!v) { T.uhr = setTimeout(weiter, lesezeit(satz)); return; }
-  const u = T.rede = new SpeechSynthesisUtterance(gesprochen(satz)); u.voice = v; u.lang = v.lang; u.rate = tempo(); // T.rede keeps the reference, otherwise Chrome may drop the end event
-  u.onend = () => setTimeout(weiter, 220 / tempo());
-  u.onerror = (e) => { if (marke !== T.marke) return; $('#tour-hinweis').textContent = `Speech not available (${e.error})`; T.uhr = setTimeout(weiter, lesezeit(satz)); };
-  speechSynthesis.speak(u);
-  T.uhr = setTimeout(weiter, lesezeit(satz) * 2.5 + 6000); // in case the browser never reports the end
+  const u = T.rede = new SpeechSynthesisUtterance(gesprochen(satz)); // T.rede keeps the reference, otherwise Chrome may drop the end event
+  if (versuch === 1 && !v.standard && !T.geraet) u.voice = v;
+  u.lang = v.lang.replace('_', '-'); u.rate = tempo() * (pointe ? .93 : 1); u.pitch = /^[„“]/.test(satz) ? 1.25 : 1;
+  const nochmal = (grund) => { if (marke !== T.marke || erledigt || aus) return; aus = true; clearTimeout(T.uhr); if (versuch === 1) { syn.cancel(); T.uhr = setTimeout(() => sprich(satz, pointe, fertig, 2), 300); T.marke++; } else { syn.cancel(); alsText(grund); } };
+  u.onstart = u.onboundary = () => { if (lief || aus || marke !== T.marke) return; lief = true; if (versuch === 2) T.geraet = true; clearTimeout(T.uhr); T.uhr = setTimeout(weiter, lesezeit(satz) * 2.5 + 6000); }; // in case the browser never reports the end
+  u.onend = () => { if (!aus) weiter(); };
+  u.onerror = (e) => nochmal(`Speech not available (${e.error})`);
+  const los = () => { syn.speak(u); T.uhr = setTimeout(() => nochmal('No sound from this device. Please check the media volume and the text-to-speech settings.'), NICHTS); };
+  if (belegt) T.uhr = setTimeout(los, 250); else los(); // the first sentence starts directly, because phones allow speech only right after a tap
 }
 
 function folie(st) {
   const el = $('#tour-folie'); el.hidden = !st.folie; if (!st.folie) return;
   const k = `<p class="leise">${esc(st.kapitel)}</p><h2>${esc(st.titel)}</h2>`;
   if (st.folie === 'zahlen') el.innerHTML = `<div>${k}<div class="tour-zahlen">${st.punkte.map(([z, t]) => `<div><b>${esc(z)}</b><p>${esc(t)}</p></div>`).join('')}</div></div>`;
-  else if (st.folie === 'balken') el.innerHTML = `<div>${k}<p class="klein leise">Chance within 3 years. Dot: estimate. Line: 90% range. Scale 0 to 100%.</p><table class="tour-balken"><tbody>${st.risiken.map((id) => { const r = D.risiken.find((x) => x.id === id), a = wert(id, 3); return `<tr><th scope="row">${esc(r.name)}</th><td>${whisker(a, null, 'S', 260)}</td><td class="r">${proz(a.p)}</td></tr>`; }).join('')}</tbody></table></div>`;
+  else if (st.folie === 'balken') el.innerHTML = `<div>${k}<p class="klein leise">Probability that it happens at least once in the next 3 years. Dot: estimate. Line: 90% range. Scale 0 to 100%.</p><table class="tour-balken"><tbody>${st.risiken.map((id) => { const r = D.risiken.find((x) => x.id === id), a = wert(id, 3); return `<tr><th scope="row">${esc(r.name)}</th><td>${whisker(a, null, 'S', 260)}</td><td class="r">${proz(a.p)}</td></tr>`; }).join('')}</tbody></table></div>`;
   else el.innerHTML = `<div>${k}<dl class="tour-liste">${st.punkte.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl></div>`;
   if (st.q) el.firstChild.insertAdjacentHTML('beforeend', `<p class="klein leise">Sources: ${st.q.map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(', ')}</p>`);
   el.scrollTop = 0;
 }
-const platz = (an) => { if (kartenBereit) { map.setPadding({ top: 0, left: 0, right: 0, bottom: an && innerWidth > 760 ? 190 : 0 }); map.resize(); } };
+const platz = (an) => { if (kartenBereit) { map.setPadding({ top: 0, left: 0, right: 0, bottom: an && innerWidth > 760 ? $('#tour-steuer').offsetHeight + 20 : 0 }); map.resize(); } };
 function buehne(st) {
   stopp(); folie(st); platz(true); S.site = 'S';
   if (st.ev && ERE[st.ev]) { waehleEreignis(st.ev); if (st.nah) zumOrt(SITES.S); }
@@ -1439,21 +1485,25 @@ function buehne(st) {
   history.replaceState(null, '', '#tour');
 }
 function satz() {
-  const st = T.schritte[T.i], t = st.saetze[T.s]; $('#tour-text').textContent = t;
+  const st = T.schritte[T.i], t = st.saetze[T.s];
   $$('#tour-folie .tour-liste > div, #tour-folie .tour-zahlen > div').forEach((d, i) => d.classList.toggle('an', st.markiere?.[T.s] === i));
   $('#tour-folie .an')?.scrollIntoView({ block: 'nearest' });
   const b = st.bei?.[T.s]; if (b?.play && ERE[S.ev]?.verlauf) { S.t = null; spiele(ERE[S.ev], b.play / tempo()); }
-  sprich(t, () => { if (T.s < st.saetze.length - 1) { T.s++; satz(); } else if (T.i < T.schritte.length - 1) zeigeSchritt(T.i + 1); else tourEnde(true); });
+  // The hidden rest keeps its space, so the text does not jump and the punchline is not given away
+  vortrag(t, (n) => { const p = teile(t); $('#tour-text').innerHTML = esc(p.slice(0, n).join(' ')) + (n < p.length ? ` <span class="spaeter" aria-hidden="true">${esc(p.slice(n).join(' '))}</span>` : ''); }, () => { if (T.s < st.saetze.length - 1) { T.s++; satz(); } else if (T.i < T.schritte.length - 1) zeigeSchritt(T.i + 1); else tourEnde(true); });
 }
 function zeigeSchritt(i) {
   T.i = Math.max(0, Math.min(T.schritte.length - 1, i)); T.s = 0; T.pause = false; const st = T.schritte[T.i];
   $('#tour-steuer').hidden = false; $('#tour-titel').textContent = st.titel; $('#tour-titel').hidden = !!st.folie; $('#tour-kapitel').textContent = `${st.kapitel}, ${T.i + 1} of ${T.schritte.length}`;
   $('#tour-beleg').textContent = st.beleg || ''; $('#tour-beleg').hidden = !st.beleg;
-  $('#tour-pause').textContent = 'Pause'; $('#tour-zurueck').disabled = !T.i; $('#tour-weiter').textContent = T.i === T.schritte.length - 1 ? 'Finish' : 'Next';
+  pauseKnopf(); $('#tour-zurueck').disabled = !T.i; $('#tour-weiter').textContent = T.i === T.schritte.length - 1 ? 'Finish' : 'Next';
   $('#tour-balken').innerHTML = T.schritte.map((x, k) => `<button data-i="${k}" class="${k < T.i ? 'war' : k === T.i ? 'ist' : ''}" title="${esc(x.titel)}" aria-label="${esc(x.titel)}"${k === T.i ? ' aria-current="step"' : ''}></button>`).join('');
   buehne(st); satz();
 }
-function tourPause() { T.pause = !T.pause; $('#tour-pause').textContent = T.pause ? 'Resume' : 'Pause'; if (T.pause) { T.marke++; clearTimeout(T.uhr); window.speechSynthesis?.cancel(); stopp(); } else satz(); }
+// While paused, "Resume" is the gold button, otherwise the one that goes to the next step
+function pauseKnopf() { $('#tour-pause').textContent = T.pause ? 'Resume' : 'Pause'; $('#tour-pause').classList.toggle('haupt', T.pause); $('#tour-weiter').classList.toggle('haupt', !T.pause); }
+new ResizeObserver(() => document.body.style.setProperty('--tour-h', $('#tour-steuer').offsetHeight + 'px')).observe($('#tour-steuer'));
+function tourPause() { T.pause = !T.pause; pauseKnopf(); if (T.pause) { T.marke++; clearTimeout(T.uhr); window.speechSynthesis?.cancel(); stopp(); } else satz(); }
 function tourEnde(fertig) {
   T.an = false; T.marke++; clearTimeout(T.uhr); window.speechSynthesis?.cancel(); stopp();
   document.body.classList.remove('tour'); $('#tour').hidden = $('#tour-folie').hidden = true; S.ev = S.t = S.shift = S.risk = null; platz(false); zeichneEreignis(false);
@@ -1469,11 +1519,12 @@ function wahl() {
    ${v && !v.localService ? '<p class="klein">This voice runs online: the browser sends the spoken text to its provider.</p>' : ''}`;
 }
 function tourStart() {
-  T.schritte = bildeSchritte(); T.an = true; T.marke++; window.speechSynthesis?.cancel(); ansicht('map'); document.body.classList.add('tour'); fenster(JETZT - 5 * JAHR, JETZT + 240 * 864e5);
+  T.schritte = bildeSchritte(); T.an = true; T.stumm = T.geraet = false; T.marke++; window.speechSynthesis?.cancel(); ansicht('map'); document.body.classList.add('tour'); fenster(JETZT - 5 * JAHR, JETZT + 240 * 864e5);
   const kap = [...new Set(T.schritte.map((x) => x.kapitel))];
   $('#tour').hidden = false; $('#tour-steuer').hidden = true; const f = $('#tour-folie'); f.hidden = false;
   f.innerHTML = `<div><h2>The three-minute risk tour</h2><p class="einleitung">What can go wrong at a German school in Maryland, what already did, and what may come by the end of 2029. The jokes are ours. The facts have sources. This is a private project, not a publication of the school.</p>
-   <div id="tour-wahl"></div><div class="reihe"><button id="tour-los" class="haupt">Start the tour</button>${kap.slice(1).map((k) => `<button data-kap="${esc(k)}">From “${esc(k)}”</button>`).join('')}<button data-ende>Cancel</button></div></div>`;
+   <button id="tour-los" class="gross haupt">Start the tour</button><p>Tap the button and the tour runs by itself. You can pause it or skip ahead at any time.</p>
+   <div id="tour-wahl"></div><p id="tour-ton" role="status"></p><div class="reihe">${kap.slice(1).map((k) => `<button class="neben" data-kap="${esc(k)}">From “${esc(k)}”</button>`).join('')}<button class="neben" data-ende>Cancel</button></div><p class="klein">${KONTAKT}</p></div>`;
   wahl(); $('#tour-los').focus();
 }
 function setzeTempo(x) {
@@ -1483,8 +1534,8 @@ function setzeTempo(x) {
 }
 $('#tour-tempo').innerHTML = tempoHtml('tour-tempo2');
 $('#b-tour').onclick = () => T.an ? tourEnde() : tourStart();
-$('#tour-folie').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'tour-los') zeigeSchritt(0); else if (b.id === 'tour-probe') { sprich('Good morning. First period is at 8:10. We are a German school, so it is already 8:05.', () => {}); } else if (b.dataset.kap) zeigeSchritt(T.schritte.findIndex((x) => x.kapitel === b.dataset.kap)); else if ('ende' in b.dataset) tourEnde(); });
-document.addEventListener('change', (e) => { if (e.target.id === 'tour-stimme') { merke.set('stimme', e.target.value); wahl(); $('#tour-stimme').focus(); } else if (e.target.dataset && 'tempo' in e.target.dataset) setzeTempo(e.target.value); });
+$('#tour-folie').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.id === 'tour-los') zeigeSchritt(0); else if (b.id === 'tour-probe') T.stumm = T.geraet = false, vortrag('Good morning. First period is at 8:10. This is a German school, so you are already | late.', () => {}, () => {}); else if (b.dataset.kap) zeigeSchritt(T.schritte.findIndex((x) => x.kapitel === b.dataset.kap)); else if ('ende' in b.dataset) tourEnde(); });
+document.addEventListener('change', (e) => { if (e.target.id === 'tour-stimme') { T.stumm = T.geraet = false; merke.set('stimme', e.target.value); wahl(); $('#tour-stimme').focus(); } else if (e.target.dataset && 'tempo' in e.target.dataset) setzeTempo(e.target.value); });
 $('#tour-steuer').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.i) zeigeSchritt(+b.dataset.i); else if (b.id === 'tour-zurueck') zeigeSchritt(T.i - 1); else if (b.id === 'tour-weiter') T.i === T.schritte.length - 1 ? tourEnde(true) : zeigeSchritt(T.i + 1); else if (b.id === 'tour-pause') tourPause(); else if (b.id === 'tour-ende') tourEnde(); });
 $('nav').addEventListener('click', (e) => { const b = e.target.closest('button[data-v]'); if (T.an && b) { tourEnde(); ansicht(b.dataset.v); } }, true);
 document.addEventListener('keydown', (e) => { if (!T.an || $('#tour-steuer').hidden || e.target.closest('input,select,textarea')) return; if (e.key === 'ArrowRight' && T.i < T.schritte.length - 1) zeigeSchritt(T.i + 1); else if (e.key === 'ArrowLeft') zeigeSchritt(T.i - 1); else if (e.key === 'Escape') tourEnde(); else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); tourPause(); } });
@@ -1499,7 +1550,7 @@ function zeichneQuellen() {
    <section><h3>Calculation</h3><ol style="${LI}">
     <li>Each incident gets an affected area: circles around reported places, a tornado track with one mile on either side, or the whole county. If the school lies inside, the incident counts as a hit.</li>
     <li>The areas also show how often an average place in Montgomery County, with its 493 square miles (1,277 km²), was reached. This value carries the weight of at least ${S.T0} years of observation, more for rare incidents. A place without hits therefore does not drop to zero, and one single hit does not decide the result.</li>
-    <li>The hits at the school are added. Together this gives a gamma distribution for the yearly rate and from it the chance of at least one incident in the chosen time span, with a 90% range.</li>
+    <li>The hits at the school are added. Together this gives a gamma distribution for the yearly rate and from it the probability of at least one incident in the chosen time span, with a 90% range.</li>
     <li>For large power outages only the share of county customers is known. The rate is the sum of these shares divided by the years, and the range follows from how much a few large storms dominate.</li>
     <li>Golf tournaments are planned. For them the share of years with a tournament counts instead of a random rate.</li>
     <li>Short power outages, fires, pandemics, lockdowns, shelter-in-place orders, evacuations and gunfire use published statistics. Their range is a factor of 2 or 3 around the published rate.</li>
@@ -1508,7 +1559,8 @@ function zeichneQuellen() {
    <section><h3>What these numbers cannot tell you</h3><ul style="${LI}">${D.grenzen.map((g) => `<li>${esc(g)}</li>`).join('')}</ul></section>
    <section><h3>Threats and their data</h3><div class="tab"><table><thead><tr><th>BSI elementary threat</th><th>Hazard on this page</th><th>Data</th></tr></thead><tbody>${D.risiken.map((r) => `<tr><td>${esc(r.g)}</td><td>${esc(r.name)}</td><td>${links(r.q)}</td></tr>`).join('')}</tbody></table></div></section>
    <section><h3>Data sources</h3><div class="tab"><table><thead><tr><th>Source</th><th>Type</th><th>Used for</th></tr></thead><tbody>${D.datenquellen.map((q) => `<tr><td><a href="${esc(q.url)}" target="_blank" rel="noopener">${esc(q.name)}</a></td><td>${esc(q.typ)}</td><td>${esc(q.nutzen)}</td></tr>`).join('')}</tbody></table></div></section>
-   <section><h3>Incident catalog</h3><p class="klein leise">${D.ereignisse.length} incidents. Click one to open it on the map.</p><div class="tab"><table><thead><tr><th>Start</th><th>Incident</th><th class="r">Duration</th><th>Relation to the school</th><th>Sources</th></tr></thead><tbody>${D.ereignisse.slice().sort((a, b) => b.a - a.a).map((e) => `<tr><td style="white-space:nowrap">${datum(e.start.slice(0, 10))}</td><td><a href="#" data-e="${esc(e.id)}">${esc(e.titel)}</a></td><td class="r" style="white-space:nowrap">${e.std == null ? '<span class="leise">–</span>' : dauer(e.std)}</td><td>${orteText(e)}</td><td>${links(e.q)}</td></tr>`).join('')}</tbody></table></div></section></div>`;
+   <section><h3>Incident catalog</h3><p class="klein leise">${D.ereignisse.length} incidents. Click one to open it on the map.</p><div class="tab"><table><thead><tr><th>Start</th><th>Incident</th><th class="r">Duration</th><th>Relation to the school</th><th>Sources</th></tr></thead><tbody>${D.ereignisse.slice().sort((a, b) => b.a - a.a).map((e) => `<tr><td style="white-space:nowrap">${datum(e.start.slice(0, 10))}</td><td><a href="#" data-e="${esc(e.id)}">${esc(e.titel)}</a></td><td class="r" style="white-space:nowrap">${e.std == null ? '<span class="leise">–</span>' : dauer(e.std)}</td><td>${orteText(e)}</td><td>${links(e.q)}</td></tr>`).join('')}</tbody></table></div></section>
+   <section><h3>Contact</h3><p>${KONTAKT.replace(/^\w+: /, '')}</p></section></div>`;
 }
 $('#v-sources').addEventListener('click', (e) => { const a = e.target.closest('a[data-e]'); if (a) { e.preventDefault(); ansicht('map'); waehleEreignis(a.dataset.e); } });
 
@@ -1546,5 +1598,6 @@ if (h.startsWith('incident=')) waehleEreignis(h.slice(9));
 if (h === 'tour') tourStart();
 addEventListener('hashchange', () => location.reload()); // replaceState does not fire this event, only a URL typed by hand or a link does
 </script>
+<script src="../statistik.js"></script>
 </body>
 </html>

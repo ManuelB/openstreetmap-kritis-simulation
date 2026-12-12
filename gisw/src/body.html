@@ -6,6 +6,7 @@
     <button role="tab" data-v="sources">Method and sources</button>
   </nav>
   <button id="b-tour">3-minute tour</button>
+  <details id="kontakt"><summary>Contact</summary><div><b>Manuel Blechschmidt</b><a href="https://wa.me/491736322621" target="_blank" rel="noopener noreferrer">WhatsApp +49 173 6322621</a><button type="button" data-statistik hidden>Withdraw statistics consent</button></div></details>
   <form id="suche" role="search">
     <input id="q" type="search" placeholder="Search place or address" aria-label="Search a place or address worldwide" autocomplete="off">
     <button>Search</button>
@@ -27,10 +28,11 @@
       <div id="tour" hidden role="region" aria-label="Guided tour"><div id="tour-steuer" hidden>
         <div id="tour-balken"></div>
         <div id="tour-kopf"><p class="klein leise"><span id="tour-kapitel"></span> <span id="tour-hinweis"></span></p>
-        <div class="reihe"><label class="klein leise">Speed <span id="tour-tempo"></span></label><button id="tour-zurueck">Back</button><button id="tour-pause">Pause</button><button id="tour-weiter">Next</button><button id="tour-ende">Leave tour</button></div></div>
+        <div class="reihe"><label class="klein leise">Speed <span id="tour-tempo"></span></label><button id="tour-ende">Leave tour</button></div></div>
         <h3 id="tour-titel"></h3>
         <p id="tour-text" aria-live="off"></p>
         <p id="tour-beleg" class="klein leise" hidden></p>
+        <div id="tour-knoepfe"><button id="tour-zurueck" class="gross">Back</button><button id="tour-pause" class="gross">Pause</button><button id="tour-weiter" class="gross haupt">Next</button></div>
       </div></div>
     </div>
     <aside id="detail" hidden aria-label="Incident"></aside>

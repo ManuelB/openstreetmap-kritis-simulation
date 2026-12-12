@@ -4,14 +4,24 @@ HTML-Seiten mit 3D-Stadtmodell aus OpenStreetMap, historischen Ereignissen auf e
 
 | Adresse | Inhalt |
 |---|---|
+| `/` | Startseite auf Deutsch und Englisch, mit je einem Knopf zur Tour |
 | `/gisw/` | German International School Washington D.C. (Englisch), nur öffentliche Daten. Details in [gisw/README.md](gisw/README.md) und [gisw/RESEARCH.md](gisw/RESEARCH.md) |
+| `/gisw/de/` | Dieselbe Seite auf Deutsch, mit eigener Tour |
 | `/intern/#<Schlüssel>` | Geschützte Ansicht, verschlüsselt mit AES-256-GCM |
 
-Die Startadresse `/` leitet auf `/gisw/` weiter. Zwischen den Ansichten wechselt man nur über die Adresse, die Seiten verweisen nicht aufeinander.
+Nur die Startseite verlinkt die beiden Sprachfassungen. Sonst wechselt man über die Adresse. Auf die geschützte Ansicht verweist keine Seite.
 
 ## Auf GitHub Pages veröffentlichen
 
 Im Repository unter Settings → Pages „Deploy from a branch“ wählen, dann Branch `main` und Ordner `/ (root)`. Es gibt keinen Build-Schritt. `.nojekyll` sorgt dafür, dass GitHub die Dateien unverändert ausliefert.
+
+## Google Analytics
+
+Die Mess-ID (`G-…`) steht oben in `statistik.js`. Ist sie leer, wird nichts geladen und nichts gefragt. Sonst lädt die Seite Google erst nach der Zustimmung. Auf der Startseite gilt dafür der Klick auf „Deutsch“ oder „English“ (Hinweis im Kleingedruckten). Wer eine GISW-Seite direkt öffnet, wird gefragt. Die Cookies enden mit der Browsersitzung. Das gilt nur über https, also nicht lokal. Eingebunden ist das Skript auf der Startseite und den beiden GISW-Seiten. In `intern/` gehört es nicht, weil dort der Schlüssel in der Adresse steht.
+
+## Kontakt
+
+Manuel Blechschmidt, [WhatsApp +49 173 6322621](https://wa.me/491736322621)
 
 ## Lokal ansehen
 
@@ -35,4 +45,4 @@ Nach `zu` nur `intern/daten.js` einchecken. Der Schlüssel bleibt gleich, versch
 
 ## Lizenzen
 
-Kartendaten: © OpenStreetMap-Mitwirkende, ODbL 1.0. Karte: MapLibre GL JS und OpenFreeMap. Schrift: Barlow Semi Condensed, SIL Open Font License 1.1 ([Lizenztext](gisw/src/OFL.txt)).
+Kartendaten: © OpenStreetMap-Mitwirkende, ODbL 1.0. Karte: MapLibre GL JS und OpenFreeMap. Schriften: Barlow Semi Condensed ([Lizenztext](gisw/src/OFL.txt)) und Fraunces ([Lizenztext](schrift/OFL.txt)), beide SIL Open Font License 1.1.

@@ -1,9 +1,9 @@
-"""Builds ../index.html from the files in this folder. Standard library only:  python3 src/build.py"""
+"""Builds ../index.html (English) and ../de/index.html (German) from the files in this folder. Standard library only:  python3 src/build.py"""
 import json, base64, os, datetime as dt, sys
 HERE = os.path.dirname(os.path.abspath(__file__)) + '/'
 sys.path.insert(0, HERE)
 sys.dont_write_bytecode = True
-import catalogue as C
+import catalogue as C, de_daten, de_code
 b = json.load(open(HERE + 'data/baked.json'))
 STAND = '2026-12-12'  # research cut-off; rates are calculated up to this day
 E = list(C.E)
@@ -57,37 +57,47 @@ D = dict(stand=STAND, standorte=[dict(id='S', name='German International School 
 R = lambda f: open(HERE + f, encoding='utf-8').read()
 B = lambda f: base64.b64encode(open(HERE + f, 'rb').read()).decode()
 css = R('style.css').replace('__F400__', B('b400.woff2')).replace('__F600__', B('b600.woff2'))
-js = '\n'.join(R(f) for f in ('core.js', 'map.js', 'timeline.js', 'views.js', 'tour.js', 'main.js')).replace('</script', '<\\/script')
 Z = lambda v: json.dumps(v, ensure_ascii=False, separators=(',', ':'))
 def block(k, v):
     if isinstance(v, list) and v and isinstance(v[0], dict): return Z(k) + ':[\n' + ',\n'.join(map(Z, v)) + '\n]'
     if isinstance(v, dict): return Z(k) + ':{\n' + ',\n'.join(Z(a) + ':' + Z(c) for a, c in v.items()) + '\n}'
     return Z(k) + ':' + Z(v)
-dat = ('{\n' + ',\n'.join(block(k, v) for k, v in D.items()) + '\n}').replace('<', '\\u003c')
-assert json.loads(dat) == json.loads(json.dumps(D))
-tour = R('tour.json').strip().replace('<', '\\u003c')
-assert all(not s.get('ev') or s['ev'] in {e['id'] for e in E} for s in json.loads(tour))
-h = f'''<!DOCTYPE html>
-<html lang="en">
+def page(target, lang, title, D, tour, code=lambda name, text: text):
+    """Writes one language. code() replaces the texts in body.html and the scripts."""
+    P = lambda f: code(f, R(f))
+    js = '\n'.join(P(f) for f in ('core.js', 'map.js', 'timeline.js', 'views.js', 'tour.js', 'main.js')).replace('</script', '<\\/script')
+    dat = ('{\n' + ',\n'.join(block(k, v) for k, v in D.items()) + '\n}').replace('<', '\\u003c')
+    assert json.loads(dat) == json.loads(json.dumps(D))
+    tour = R(tour).strip().replace('<', '\\u003c')
+    assert all(not s.get('ev') or s['ev'] in {e['id'] for e in D['ereignisse']} for s in json.loads(tour))
+    assert all(p.strip() for s in json.loads(tour) for x in s['saetze'] for p in x.split('|')), 'empty part around | in the tour'
+    h = f'''<!DOCTYPE html>
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Site risk: German International School Washington D.C.</title>
+<title>{title}</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%231b2531'/%3E%3Cpath d='M3 13V7l5-4 5 4v6M6.5 13V9h3v4' stroke='%23e3cf9f' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.css" integrity="sha256-qx5w1Z7EBGW65+cDDaLzzPKBM/1QLmK9WY7vut/XpzI=" crossorigin="anonymous">
 <style>
 {css}</style>
 </head>
 <body>
-{R('body.html')}
+{P('body.html')}
 <script src="https://unpkg.com/maplibre-gl@5.24.1/dist/maplibre-gl.js" integrity="sha256-qcniqjbU1bY7Ex8nwScvGiiIPu7MDt3R4Nv65AM7x8k=" crossorigin="anonymous"></script>
 <script type="application/json" id="daten">{dat}</script>
 <script type="application/json" id="tour-daten">{tour}</script>
 <script>
 {js}</script>
+<script src="{'../' * target.count('/')}statistik.js"></script>
 </body>
 </html>
 '''
-open(HERE + '../index.html', 'w', encoding='utf-8').write(h)
+    os.makedirs(os.path.dirname(HERE + target), exist_ok=True)
+    open(HERE + target, 'w', encoding='utf-8').write(h)
+    print(target[3:], len(h) // 1024, 'KB,', len(D['ereignisse']), 'incidents,', len(D['risiken']), 'hazards')
+page('../index.html', 'en', 'Site risk: German International School Washington D.C.', D, 'tour.json')
+a, b = (json.loads(R(f)) for f in ('tour.json', 'tour_de.json'))
+assert [(s['id'], s.get('ev'), s.get('risiken'), [u for _, u in s.get('q', [])]) for s in a] == [(s['id'], s.get('ev'), s.get('risiken'), [u for _, u in s.get('q', [])]) for s in b], 'tour.json and tour_de.json differ in steps or sources'
+page('../de/index.html', 'de', 'Standortrisiko: German International School Washington D.C.', de_daten.uebersetze(D), 'tour_de.json', de_code.code)
 json.dump(D, open(HERE + 'data/data.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
-print(len(h) // 1024, 'KB,', len(E), 'incidents,', len(C.RISKS), 'hazards')
