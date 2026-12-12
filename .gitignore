@@ -1,0 +1,7 @@
+# Klartext der geschützten Ansicht und Schlüssel. Niemals einchecken.
+privat/
+.env
+*.local.js
+node_modules/
+__pycache__/
+.playwright-mcp/

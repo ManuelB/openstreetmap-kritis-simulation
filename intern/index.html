@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Geschützte Ansicht</title>
+<style>
+:root{color-scheme:dark}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#131b24;color:#eef1ee;font:17px/1.5 system-ui,sans-serif}
+main{max-width:34em;padding:24px}
+h1{font-size:24px;margin:0 0 8px}
+p{margin:0}
+</style>
+</head>
+<body>
+<main><h1 id="titel">Wird geöffnet …</h1><p id="text" role="status"></p></main>
+<noscript>Diese Seite braucht JavaScript.</noscript>
+<script src="daten.js"></script>
+<script>
+// Der Schlüssel steht hinter dem # in der Adresse. Diesen Teil sendet der Browser nicht an den Server.
+// Aufbau: intern/#<Schlüssel>/<Ansicht>
+(async () => {
+  const melde = (titel, text) => { document.getElementById('titel').textContent = titel; document.getElementById('text').textContent = text; };
+  addEventListener('hashchange', () => location.reload());
+  const schluessel = /^#([\w-]{43})(?:\/|$)/.exec(location.hash)?.[1];
+  if (!schluessel) return melde('Geschützte Ansicht', location.hash.length > 1 ? 'Der Schlüssel in der Adresse ist unvollständig. Bitte den ganzen Link kopieren.' : 'Diese Seite öffnet sich nur mit dem vollständigen Link. Der Schlüssel ist Teil der Adresse.');
+  if (!window.crypto?.subtle || !window.DecompressionStream) return melde('Browser zu alt oder Verbindung unsicher', 'Bitte einen aktuellen Browser verwenden und die Seite über https öffnen.');
+  if (!window.TRESOR) return melde('Daten nicht geladen', 'Die verschlüsselten Daten fehlen. Bitte die Seite neu laden.');
+  const bytes = (b) => Uint8Array.from(atob(b), (c) => c.charCodeAt(0));
+  let dateien;
+  try {
+    const k = await crypto.subtle.importKey('raw', bytes(schluessel.replace(/-/g, '+').replace(/_/g, '/') + '='), 'AES-GCM', false, ['decrypt']);
+    const klar = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: bytes(TRESOR.iv) }, k, bytes(TRESOR.daten));
+    dateien = JSON.parse(await new Response(new Blob([klar]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+  } catch { return melde('Schlüssel passt nicht', 'Der Link ist falsch oder veraltet. Bitte einen neuen Link anfordern.'); }
+  const ende = '</' + 'script>', assets = dateien['data/assets.local.js'] || '';
+  const seite = dateien['index.html'].replace('<script src="data/assets.local.js">' + ende,
+    () => '<script>window.KRITIS_PRAEFIX=' + JSON.stringify(schluessel + '/') + ';' + assets.replace(/</g, '\\u003c') + ende);
+  document.open(); document.write(seite); document.close();
+})();
+</script>
+</body>
+</html>
