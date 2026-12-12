@@ -1,0 +1,47 @@
+<header>
+  <h1>Site risk: German International School Washington</h1>
+  <nav role="tablist" aria-label="Views">
+    <button role="tab" data-v="map">Map</button>
+    <button role="tab" data-v="risks">Risks</button>
+    <button role="tab" data-v="sources">Method and sources</button>
+  </nav>
+  <button id="b-tour">3-minute tour</button>
+  <form id="suche" role="search">
+    <input id="q" type="search" placeholder="Search place or address" aria-label="Search a place or address worldwide" autocomplete="off">
+    <button>Search</button>
+    <div id="treffer" aria-live="polite"></div>
+  </form>
+</header>
+<main>
+  <section id="v-map" aria-label="Map">
+    <div id="links"></div>
+    <div id="karte">
+      <div id="map"></div>
+      <div id="kartenleiste">
+        <button id="b-infra" aria-pressed="false">Services nearby</button>
+        <button id="b-fema" aria-pressed="false">FEMA flood zones</button>
+        <button id="b-obj">Export city model</button>
+      </div>
+      <div id="meldung" role="status"></div>
+      <div id="tour-folie" hidden></div>
+      <div id="tour" hidden role="region" aria-label="Guided tour"><div id="tour-steuer" hidden>
+        <div id="tour-balken"></div>
+        <div id="tour-kopf"><p class="klein leise"><span id="tour-kapitel"></span> <span id="tour-hinweis"></span></p>
+        <div class="reihe"><label class="klein leise">Speed <span id="tour-tempo"></span></label><button id="tour-zurueck">Back</button><button id="tour-pause">Pause</button><button id="tour-weiter">Next</button><button id="tour-ende">Leave tour</button></div></div>
+        <h3 id="tour-titel"></h3>
+        <p id="tour-text" aria-live="off"></p>
+        <p id="tour-beleg" class="klein leise" hidden></p>
+      </div></div>
+    </div>
+    <aside id="detail" hidden aria-label="Incident"></aside>
+    <div id="zeit">
+      <div id="zeitkopf"><h2>Past incidents</h2>
+        <div class="reihe" id="zeitknoepfe"></div>
+        <div class="legende" id="zeitlegende"></div></div>
+      <div id="gantt"></div>
+    </div>
+  </section>
+  <section id="v-risks" hidden></section>
+  <section id="v-sources" hidden></section>
+</main>
+<div id="tip" hidden></div>
